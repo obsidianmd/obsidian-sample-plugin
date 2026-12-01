@@ -63,6 +63,12 @@ Quick starting guide for new plugin devs:
 - Together with a custom eslint [plugin](https://github.com/obsidianmd/eslint-plugin) for Obsidan specific code guidelines.
 - A GitHub action is preconfigured to automatically lint every commit on all branches.
 
+## Document your code with TSDoc
+
+- The sample code documents its classes, functions and settings with [TSDoc](https://tsdoc.org/) comments (`/** ... */`).
+- Your editor shows these comments when you hover over a name or pick it from autocomplete, the same way it shows the documentation in `obsidian.d.ts`.
+- Write one for each class, function and setting you add, so people reading your plugin's code can follow it.
+
 ## Funding URL
 
 You can include funding URLs where people who use your plugin can financially support it.
