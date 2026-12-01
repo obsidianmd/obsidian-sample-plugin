@@ -54,11 +54,11 @@ npm run build
       ui/              # UI components, modals, views
         modal.ts
         view.ts
-      utils/           # Utility functions, helpers
-        helpers.ts
-        constants.ts
-      types.ts         # TypeScript interfaces and types
+      utils/           # Small shared helpers, one concern per file
+        format-date.ts
+        file-paths.ts
     ```
+- **Keep related code together**: Put types, constants and helpers next to the code that uses them. Move something into `utils/` only when several features share it, and avoid catch-all files such as `helpers.ts`, `constants.ts` or `types.ts` that every change has to read and edit.
 - **Do not commit build artifacts**: Never commit `node_modules/`, `main.js`, or other generated files to version control.
 - Keep the plugin small. Avoid large dependencies. Prefer browser-compatible packages.
 - Generated output should be placed at the plugin root or `dist/` depending on your build setup. Release artifacts must end up at the top level of the plugin folder in the vault (`main.js`, `manifest.json`, `styles.css`).
