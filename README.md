@@ -90,3 +90,13 @@ If you have multiple URLs, you can also do:
 ## API Documentation
 
 See https://docs.obsidian.md
+
+## Contributing to this sample plugin
+
+Only collaborators can open pull requests in this repository. To propose a change:
+
+1. Fork the repository and commit the change on a branch in your fork.
+2. [Open an issue](https://github.com/obsidianmd/obsidian-sample-plugin/issues/new) that explains the change and why it is needed, and links your branch or commit.
+3. A maintainer reviews the proposal and, if it is accepted, lands the change.
+
+If you created your plugin from this template, remove this section from your README.
