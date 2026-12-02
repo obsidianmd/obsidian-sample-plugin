@@ -14,9 +14,19 @@ import {
 
 // Remember to rename these classes and interfaces!
 
+/**
+ * The plugin's entry point. Obsidian creates one instance of this class
+ * when the plugin is enabled and calls {@link MyPlugin.onload}.
+ */
 export default class MyPlugin extends Plugin {
+	/** The current settings, loaded in {@link MyPlugin.onload}. */
 	settings!: MyPluginSettings;
 
+	/**
+	 * Called when the plugin is enabled. Register commands, views and
+	 * event handlers here, so Obsidian can remove them when the plugin
+	 * is disabled.
+	 */
 	async onload() {
 		await this.loadSettings();
 
@@ -86,8 +96,16 @@ export default class MyPlugin extends Plugin {
 		);
 	}
 
+	/**
+	 * Called when the plugin is disabled. Anything registered with the
+	 * `register*` helpers is cleaned up automatically.
+	 */
 	onunload() {}
 
+	/**
+	 * Loads the saved settings, filling in a default for every value that
+	 * has not been saved yet.
+	 */
 	async loadSettings() {
 		this.settings = Object.assign(
 			{},
@@ -96,11 +114,13 @@ export default class MyPlugin extends Plugin {
 		);
 	}
 
+	/** Saves the current settings to the plugin's `data.json`. */
 	async saveSettings() {
 		await this.saveData(this.settings);
 	}
 }
 
+/** A modal that shows a short message, opened by the sample commands. */
 class SampleModal extends Modal {
 	onOpen() {
 		const { contentEl } = this;
