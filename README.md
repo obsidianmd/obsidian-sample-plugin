@@ -67,7 +67,7 @@ Quick starting guide for new plugin devs:
 
 - The sample code documents its classes, functions and settings with [TSDoc](https://tsdoc.org/) comments (`/** ... */`).
 - Your editor shows these comments when you hover over a name or pick it from autocomplete, the same way it shows the documentation in `obsidian.d.ts`.
-- Write one for each class, function and setting you add, so people reading your plugin's code can follow it.
+- You can document your own code the same way if you like. It is optional, and most helpful where a name alone does not explain what something does.
 
 ## Funding URL
 
