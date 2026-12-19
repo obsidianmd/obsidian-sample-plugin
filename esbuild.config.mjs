@@ -38,7 +38,10 @@ const context = await esbuild.context({
 	sourcemap: prod ? false : 'inline',
 	treeShaking: true,
 	outfile: 'main.js',
-	minify: prod,
+	// Shortened identifiers make Windows Defender scan main.js several times slower,
+	// so production builds keep the names and only strip whitespace and dead code.
+	minifyWhitespace: prod,
+	minifySyntax: prod,
 });
 
 if (prod) {
