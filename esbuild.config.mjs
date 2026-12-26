@@ -1,5 +1,5 @@
 import esbuild from 'esbuild';
-import process from 'process';
+import process from 'node:process';
 import { builtinModules } from 'node:module';
 
 const banner = `/*
@@ -31,6 +31,7 @@ const context = await esbuild.context({
 		'@lezer/highlight',
 		'@lezer/lr',
 		...builtinModules,
+		'node:*',
 	],
 	format: 'cjs',
 	target: 'es2021',
